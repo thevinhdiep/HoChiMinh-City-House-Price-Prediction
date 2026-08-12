@@ -1,0 +1,97 @@
+{
+  "run_id": "20260812_1227",
+  "created_at": "2026-08-12T12:27:41",
+  "data_path": "c:\\Users\\Dell\\Desktop\\Project2\\data\\processed\\fulldata_clean.csv",
+  "n_raw": 61261,
+  "n_after_cleaning": 61246,
+  "n_train": 48996,
+  "n_test": 12250,
+  "removed_core_land_low_price_rows": 15,
+  "min_core_land_price_per_sqm": 5000000,
+  "target": "log1p(price_vnd)",
+  "features": [
+    "area_m2",
+    "frontage_m",
+    "access_road_m",
+    "width_m",
+    "length_m",
+    "floors",
+    "bedrooms",
+    "bathrooms",
+    "floors_missing",
+    "bedrooms_missing",
+    "bathrooms_missing",
+    "median_type_district_price_m2",
+    "district_normalized",
+    "property_type"
+  ],
+  "removed_features": [
+    "area_x_is_dat",
+    "median_district_price_m2"
+  ],
+  "feature_engineering": {
+    "encoding": "median price/m2 by (district_normalized, property_type)",
+    "feature": "median_type_district_price_m2",
+    "n_type_district_keys": 86,
+    "n_type_fallbacks": 4,
+    "global_median_price_m2": 109977500.0
+  },
+  "split_strategy": {
+    "test": "GroupShuffleSplit by source_listing_id",
+    "validation": "GroupShuffleSplit by source_listing_id inside train",
+    "random_state": 42
+  },
+  "baseline_metrics": {
+    "mean_mape": 73.7614,
+    "median_ape": 46.0,
+    "p90_ape": 147.3935,
+    "wape": 65.3451,
+    "mae_vnd": 10745269795.9184,
+    "rmse_vnd": 29833031483.4933,
+    "r2": 0.1229
+  },
+  "metrics": {
+    "mean_mape": 33.9012,
+    "median_ape": 20.8618,
+    "p90_ape": 64.2118,
+    "wape": 33.0657,
+    "mae_vnd": 5437287573.4491,
+    "rmse_vnd": 16407801077.3127,
+    "r2": 0.7347
+  },
+  "hyperparameters": {
+    "n_estimators": 1206,
+    "learning_rate": 0.05,
+    "max_depth": 7,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "confidence_policy": {
+    "Nhà": {
+      "confidence": "high",
+      "expected_error_rate": 0.32
+    },
+    "Căn hộ": {
+      "confidence": "high",
+      "expected_error_rate": 0.32
+    },
+    "Biệt thự": {
+      "confidence": "medium",
+      "expected_error_rate": 0.39
+    },
+    "Đất": {
+      "confidence": "low",
+      "expected_error_rate": 0.6
+    },
+    "Khác": {
+      "confidence": "low",
+      "expected_error_rate": 0.4
+    }
+  },
+  "artifacts": {
+    "model": "c:\\Users\\Dell\\Desktop\\Project2\\ml\\models\\xgb_pipeline_20260812_1227.pkl",
+    "segment_metrics": "c:\\Users\\Dell\\Desktop\\Project2\\ml\\reports\\segment_metrics_20260812_1227.csv",
+    "top_errors": "c:\\Users\\Dell\\Desktop\\Project2\\ml\\reports\\top_errors_20260812_1227.csv",
+    "land_low_price_suspects": "c:\\Users\\Dell\\Desktop\\Project2\\ml\\reports\\land_low_price_suspects_20260812_1227.csv"
+  }
+}
