@@ -27,4 +27,10 @@ Chuỗi JSON được gửi (POST Request) sang endpoint `/predict` của API. B
 ### Bước 4: Trả kết quả (Response)
 API trả lại kết quả gồm: Giá dự đoán chính xác (VND), Biên độ dao động kỳ vọng (High/Low) và Mức độ tin cậy (Confidence). Giao diện Streamlit nhận JSON trả về và render lên màn hình bằng các Widget trực quan, màu sắc nổi bật.
 
+---
+
+> 💡 **Phiên bản Dashboard Multi-page độc lập (Deploy Streamlit Cloud):**  
+> Nếu bạn muốn trải nghiệm ứng dụng dạng **Dashboard đa trang trực quan** (kèm báo cáo phân tích thị trường, biểu đồ Plotly và tự nạp model XGBoost mà không cần khởi động FastAPI server), vui lòng xem tại thư mục [`dashboard/`](../dashboard/).
+
+
 

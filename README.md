@@ -14,8 +14,9 @@ Dự án thực hiện quy trình kỹ thuật dữ liệu toàn diện (End-to-
 | **Công cụ** | Python, Selenium, Playwright | PostgreSQL, Pandas | XGBoost, Scikit-Learn | FastAPI, Streamlit |
 
 > 💡 **Lưu ý dành cho Nhà tuyển dụng / Technical Reviewer:**
-> File `README.md` này chỉ đóng vai trò là **Báo cáo Tổng quan (Executive Summary)** trình bày luồng dự án và các phát hiện chính.
-> Chi tiết về code và cách xử lý kỹ thuật cho từng giai đoạn đã được ghi chú rõ ràng trong từng thư mục tương ứng.
+> * File `README.md` này đóng vai trò là **Báo cáo Tổng quan (Executive Summary)** trình bày luồng dự án và các phát hiện chính.
+> * 📊 **Trải nghiệm nhanh Streamlit Dashboard:** Dự án tích hợp sẵn hệ thống Dashboard phân tích đa trang và định giá AI độc lập, sẵn sàng deploy lên Streamlit Community Cloud. Xem chi tiết tại: [`dashboard/`](./dashboard/).
+
 
 ---
 
@@ -54,11 +55,13 @@ Sử dụng tập dữ liệu đã chuẩn hóa để huấn luyện mô hình X
 
 > 📁 **Xem chi tiết Source Code và Pipeline tại:** [`ml/`](./ml/)
 
-### 3.4. Triển khai Giao diện Web (App Deployment)
+### 3.4. Triển khai Giao diện Web & Dashboard (App & Cloud Deployment)
 
-Mô hình được tải vào bộ nhớ thông qua FastAPI (Backend API). Streamlit đóng vai trò Frontend, gửi request JSON tới API và nhận về giá dự đoán kèm theo mức độ tin cậy (Confidence) và biên độ lỗi kỳ vọng.
+* **Standalone Streamlit Dashboard (`dashboard/`):** Hệ thống Dashboard tương tác 3 trang (Overview, Market Analytics, AI Estimator) được đóng gói độc lập, nạp trực tiếp mô hình XGBoost vào bộ nhớ (`@st.cache_resource`) để sẵn sàng deploy 1-click lên **Streamlit Community Cloud**.
+* **Microservices API (`app/` + `ml/api.py`):** Phục vụ mô hình thông qua RESTful FastAPI và giao diện Client kết nối qua HTTP.
 
-> 📁 **Xem chi tiết Source Code giao diện tại:** [`app/`](./app/)
+> 📁 **Xem chi tiết Dashboard Streamlit tại:** [`dashboard/`](./dashboard/)  
+> 📁 **Xem chi tiết API & Client tại:** [`app/`](./app/) và [`ml/`](./ml/)
 
 ---
 
@@ -85,7 +88,14 @@ Dự án được tổ chức chặt chẽ theo các module độc lập:
 
 ```text
 HoChiMinh-City-House-Price-Analysis/
-├── app/                   # Giao diện người dùng cuối
+├── dashboard/             # Dashboard Streamlit tương tác 3 trang (Deploy Cloud)
+│   ├── .streamlit/        # Cấu hình Theme Dark mode
+│   ├── pages/             # 1_Market_Analytics.py & 2_AI_Price_Prediction.py
+│   ├── utils/             # Data Loader, XGBoost Predictor, Visuals
+│   ├── Overview.py        # Entrypoint chính (Executive Dashboard)
+│   ├── requirements.txt   # Dependencies tối ưu riêng cho Streamlit Cloud
+│   └── README.md
+├── app/                   # Giao diện người dùng cuối (Client API)
 │   ├── main.py            # Dashboard Streamlit phục vụ End-User
 │   └── README.md
 ├── data/                  # Thư mục chứa dữ liệu
