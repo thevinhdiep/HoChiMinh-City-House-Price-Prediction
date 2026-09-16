@@ -1,87 +1,82 @@
-# 📊 Dashboard Tương Tác — Báo Cáo Thị Trường Bất Động Sản TP.HCM
+# 📊 Dashboard Tương tác — Báo cáo & Dự đoán Giá BĐS TP.HCM
 
-Trực quan hóa toàn bộ quy trình Kỹ thuật dữ liệu (ELT) và Mô hình Học máy (XGBoost Regressor) cho thị trường Bất Động Sản TP.HCM thành **Dashboard tương tác 3 trang** chuẩn Streamlit, phục vụ nhu cầu khảo sát thị trường và định giá nhà đất thông minh.
+Trực quan hóa toàn bộ quy trình Kỹ thuật dữ liệu (ELT) và Mô hình Học máy (XGBoost Regressor) cho thị trường Bất Động Sản TP.HCM thành **Dashboard tương tác 3 trang**, phục vụ khảo sát thị trường và định giá nhà đất thông minh.
+
+**🌐 Xem trực tiếp:** [https://hcmc-house-price-prediction.streamlit.app/](https://hcmc-house-price-prediction.streamlit.app/)
+
+**💡 Lưu ý:** Vì host trên server miễn phí của Streamlit, ứng dụng có thể chuyển sang trạng thái "ngủ đông" (sleeping) nếu không có lượt truy cập sau một thời gian. Nếu bạn gặp màn hình báo ngủ đông, chỉ cần click vào nút **"Yes, get this app back up!"** và đợi khoảng 1-2 phút để hệ thống khởi động lại!
+
+**Nguồn dữ liệu:** Đọc trực tiếp từ `../data/processed/` (hơn 61,200 tin đăng BĐS TP.HCM đã qua làm sạch và chuẩn hóa).
+
+---
+
+## 🚀 Cài đặt & Khởi chạy
+
+```bash
+cd dashboard
+pip install -r requirements.txt
+python -m streamlit run Overview.py
+```
+
+Truy cập tại: `http://localhost:8501`
 
 ---
 
 ## 📑 Cấu trúc 3 Trang Dashboard
 
-Hệ thống được thiết kế theo kiến trúc **Multi-page Streamlit**, phân tách rõ ràng giữa góc nhìn vĩ mô, phân tích chuyên sâu và công cụ định giá AI:
-
-### 1. Executive Overview (Tổng quan Điều hành) — `Overview.py`
-* **Nội dung chính:**
-  * 4 Thẻ chỉ số KPI cốt lõi: Tổng số BĐS (61,200+ tin), Giá trung vị thị trường (7.10 Tỷ), Đơn giá trung vị (110 Triệu/m²), Diện tích trung vị (72 m²).
-  * Biểu đồ xếp hạng Đơn giá trung vị theo 22 Quận / Huyện (Plotly Horizontal Bar).
-  * Biểu đồ phân bổ cơ cấu nguồn cung theo Loại hình BĐS (Donut Chart).
-  * Phân phối giá theo loại hình (Boxplot) và bảng tra cứu tin đăng chi tiết.
-  * Bộ lọc linh hoạt bên Sidebar (theo Quận, Loại hình, Khoảng giá, Diện tích).
-
-### 2. Market Analytics (Phân tích Chuyên sâu & Insights) — `pages/1_Market_Analytics.py`
-* **Nội dung chính:**
-  * **Sự bóp méo của "Giá Trung Bình" (Mean vs. Median):** Trực quan hóa độ lệch (Skew Ratio) giữa Mean và Median tại các quận trung tâm (Quận 1, Quận 3 chênh lệch 1.6x - 2.2x do ảnh hưởng của biệt thự/nhà phố cổ).
-  * **Tương quan Diện tích & Hiệu ứng Loại hình:** Phân tích tương tác phi tuyến (Polynomial Interaction) giữa diện tích đất và đơn giá trên từng phân khúc.
-  * **Phân cấp Độ rộng đường/hẻm:** So sánh đơn giá trung vị giữa các nhóm đường vào (<3m hẻm nhỏ, 3-5m hẻm ô tô, 5-10m đường rộng, >10m mặt tiền lớn).
-  * **Ma trận tương quan đặc trưng cấu trúc:** Đánh giá mức độ ảnh hưởng của số tầng, phòng ngủ, mặt tiền đến giá trị tài sản.
-
-### 3. AI Price Estimator (Công cụ Định giá Nhà bằng AI) — `pages/2_AI_Price_Prediction.py`
-* **Nội dung chính:**
-  * Giao diện nhập liệu thông số nhà ở trực quan (Quận/Huyện, Loại hình, Diện tích, Mặt tiền, Độ rộng đường vào, Số tầng, Số phòng ngủ, Phòng tắm).
-  * **Inference trực tiếp từ mô hình XGBoost Pipeline** (đã qua Target Encoding & Missing Value Flagging).
-  * Hiển thị kết quả định giá tức thì: Giá dự đoán thị trường (Tỷ VND), Đơn giá m² ước tính, Khoảng dao động hợp lý (Confidence Interval) và Badge Độ tin cậy (High / Medium / Low).
-  * So sánh đối sánh (Benchmark) tự động với giá trung vị và đơn giá của khu vực tương ứng.
+Để hỗ trợ người dùng và nhà đầu tư đưa ra quyết định nhanh chóng, hệ thống Dashboard được phân rã thành 3 trang chuyên biệt dưới đây. Mỗi trang đều tập trung vào việc trực quan hóa tương tác và các nhận định kinh doanh cốt lõi (Key Insights).
 
 ---
 
-## 🚀 Cài đặt & Khởi chạy Cục bộ (Local)
+### 1. Executive Overview (Tổng quan Điều hành)
 
-### 1. Cài đặt môi trường
-Khuyến nghị sử dụng Python 3.10+:
+_Trang chính hiển thị bức tranh toàn cảnh về thị trường BĐS TP. Hồ Chí Minh._
 
-```bash
-cd dashboard
-pip install -r requirements.txt
-```
+- **Nội dung chính:** 4 thẻ chỉ số KPI cốt lõi (Tổng số BĐS, Giá trung vị, Đơn giá/m² trung vị, Diện tích trung vị), Biểu đồ xếp hạng đơn giá 22 Quận/Huyện, Biểu đồ cơ cấu nguồn cung theo Loại hình BĐS, Biểu đồ phân bố giá theo phân khúc (Boxplot) và Bảng tra cứu tin đăng chi tiết.
 
-### 2. Khởi chạy Dashboard
-Chạy lệnh Streamlit từ thư mục gốc hoặc thư mục `dashboard`:
+#### 💡 Key Insights:
 
-```bash
-# Chạy từ thư mục gốc:
-streamlit run dashboard/Overview.py
-
-# Hoặc chạy từ trong thư mục dashboard:
-cd dashboard
-streamlit run Overview.py
-```
-
-Ứng dụng sẽ tự động mở tại: `http://localhost:8501`
+- **Sự thống trị của phân khúc Nhà phố:** Trong hơn 61,200 tin đăng được phân tích, loại hình **Nhà** chiếm tỷ trọng áp đảo (**~63.6%** nguồn cung), tiếp theo là **Căn hộ chung cư (~21.3%)** và **Đất nền (~12.2%)**. Biệt thự chỉ chiếm khoảng **2.9%**, định hình đặc tính đô thị nén và nhu cầu an cư liền thổ cao tại TP.HCM.
+- **Phân hóa cực đoan về đơn giá theo địa bàn:** 
+  - Đơn giá trung vị tại các quận lõi trung tâm dẫn đầu tuyệt đối: **Quận 1 (>300 Triệu/m²)**, **Quận 3 (>230 Triệu/m²)** và **Quận 10 (>190 Triệu/m²)**.
+  - Ngược lại, khu vực ngoại thành phía Tây và Bắc (Huyện Củ Chi, Cần Giờ, Bình Chánh) có mức đơn giá trung vị dao động từ **15 - 40 Triệu/m²**, chênh lệch hơn **10 - 20 lần** so với khu vực lõi.
+- **Giá trung vị toàn thị trường:** Mức giá trung vị toàn thành phố đạt **~6.95 - 7.10 Tỷ VND** với diện tích sàn trung vị **70 - 72 m²**, cho thấy đây là mức ngân sách chuẩn của phần lớn giao dịch nhà ở thực tế của người dân đô thị.
 
 ---
 
-## 🌐 Hướng Dẫn Deploy Lên Streamlit Community Cloud
+### 2. Market Analytics (Phân tích Chuyên sâu & Xu hướng)
 
-Dự án đã được đóng gói độc lập (**Self-contained**), sẵn sàng deploy hoàn toàn miễn phí lên **Streamlit Community Cloud** chỉ với các bước sau:
+_Trang phân tích chuyên sâu về tương tác giữa các thuộc tính cấu trúc và hiện tượng phân phối lệch của giá trị BĐS._
 
-1. **Commit & Push code lên GitHub:**
-   ```bash
-   git add dashboard/
-   git commit -m "feat: add multi-page streamlit dashboard and standalone ML inference"
-   git push origin main
-   ```
+- **Nội dung chính:** Biểu đồ so sánh Giá Trung Bình (Mean) vs Giá Trung Vị (Median) theo từng Quận, Biểu đồ phân tán (Scatter Plot) Tương quan Diện tích vs Giá bán, Biểu đồ phân cấp Đơn giá theo Độ rộng đường/hẻm, và Ma trận tương quan đặc trưng cấu trúc (Heatmap).
 
-2. **Truy cập Streamlit Community Cloud:**
-   * Mở trình duyệt và truy cập: [https://share.streamlit.io/](https://share.streamlit.io/)
-   * Đăng nhập bằng tài khoản GitHub của bạn (`thevinhdiep`).
+#### 💡 Key Insights:
 
-3. **Tạo App mới (New App):**
-   * Nhấn nút **"Create app"** hoặc **"New app"**.
-   * Điền các thông tin:
-     * **Repository:** `thevinhdiep/HoChiMinh-City-House-Price-Prediction`
-     * **Branch:** `main`
-     * **Main file path:** `dashboard/Overview.py`
-     * **App URL (tùy chọn):** `hcm-house-price-prediction` (hoặc tên mong muốn để có domain dạng `https://hcm-house-price-prediction.streamlit.app/`).
-   * Nhấn **"Deploy!"**.
+- **Sự bóp méo nghiêm trọng của "Giá Trung Bình" (Mean vs. Median):**
+  - Tại Quận 1 và Quận 3, giá **Mean** cao gấp **1.6 - 2.2 lần** so với giá **Median** (tỷ số Skew Ratio > 1.8x). Nguyên nhân xuất phát từ một nhóm nhỏ bất động sản siêu sang (biệt thự mặt phố, tòa nhà văn phòng) kéo lệch toàn bộ chỉ số trung bình của quận.
+  - *Ý nghĩa thực tiễn:* Người mua nhà và chuyên viên phân tích nếu chỉ nhìn vào "Giá trung bình" sẽ bị ngộ nhận giá thị trường cao hơn nhiều so với giá trị giao dịch của đại đa số căn nhà bình dân.
+- **Tương tác phi tuyến (Non-linear Interaction) giữa Diện tích và Loại hình:**
+  - Đối với Căn hộ: Giá bán tăng gần như tuyến tính với diện tích sàn.
+  - Đối với Đất nền và Biệt thự: Khi diện tích tăng vượt ngưỡng 200m², đơn giá/m² có xu hướng giảm nhẹ hoặc phân nhánh mạnh tùy theo vị trí mặt tiền, khẳng định sự cần thiết của các mô hình phi tuyến tính như XGBoost thay vì Hồi quy tuyến tính (OLS).
+- **Quy luật "Hẻm xe hơi & Mặt tiền":** Đơn giá trung vị của các bất động sản có đường vào rộng **>5m** cao hơn từ **35% - 60%** so với các căn nhà nằm sâu trong hẻm nhỏ (<3m), phản ánh chính xác thị hiếu kinh doanh và lưu thông tại các đô thị lớn.
 
-4. **Hoàn tất:**
-   * Hệ thống sẽ tự động đọc `dashboard/requirements.txt`, cài đặt thư viện và khởi chạy dashboard trong khoảng 1-2 phút.
-   * Sau khi deploy thành công, bạn sẽ nhận được link public dạng `https://<ten-app>.streamlit.app/` để chia sẻ cho nhà tuyển dụng hoặc người dùng.
+---
+
+### 3. AI Price Estimator (Công cụ Định giá Nhà bằng AI)
+
+_Trang công cụ hỗ trợ người dùng định giá bất động sản tự động theo thời gian thực sử dụng thuật toán XGBoost Pipeline._
+
+- **Nội dung chính:** Form nhập liệu 8 tham số đặc trưng (Quận/Huyện, Loại hình, Diện tích, Mặt tiền, Đường vào, Số tầng, Phòng ngủ, Phòng tắm), Bộ giải mã Target Encoding kết hợp Missing Indicators, Kết quả dự đoán giá trị thị trường kèm khoảng dao động tin cậy (Confidence Interval), và Thước đo so sánh đối sánh (Benchmark) với trung vị khu vực.
+
+#### 💡 Key Insights:
+
+- **Hiệu năng Mô hình trên Tập Test Độc lập:**
+  - Mô hình đạt **R² Score = 0.735**, giải thích được hơn **73.5%** độ biến thiên giá trị của thị trường BĐS TP.HCM.
+  - **Median APE đạt 20.86%** và **Mean MAPE đạt 33.9%**, vượt trội hoàn toàn so với mô hình cơ sở (Baseline Median APE = 46.0%).
+- **Chính sách Sai số và Độ tin cậy (Confidence Policy):**
+  - **🟢 Nhà & Căn hộ (Độ tin cậy Cao):** Sai số kỳ vọng ổn định trong biên độ **±32%** nhờ thanh khoản tốt và mẫu dữ liệu dồi dào.
+  - **🟡 Biệt thự (Độ tin cậy Trung bình):** Sai số kỳ vọng **±39%** do tính cá biệt cao về kiến trúc và nội thất.
+  - **🔴 Đất nền (Độ tin cậy Thấp):** Biên độ dao động **±60%** do phụ thuộc nhiều vào yếu tố pháp lý, quy hoạch chi tiết và tiến độ hạ tầng chưa thể hiện hết trong tin đăng.
+- **Tiếp cận Khoảng giá (Price Interval) thay vì Điểm đơn lẻ:** Thay vì chỉ cung cấp một con số cố định, mô hình tính toán vùng giá sàn và giá trần khả thi (ví dụ: `7.52 Tỷ VND [5.11 Tỷ → 9.93 Tỷ]`), giúp người mua và người bán có biên độ thương lượng an toàn và sát với thực tế giao dịch.
+
+---

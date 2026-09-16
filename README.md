@@ -15,7 +15,9 @@ Dự án thực hiện quy trình kỹ thuật dữ liệu toàn diện (End-to-
 
 > 💡 **Lưu ý dành cho Nhà tuyển dụng / Technical Reviewer:**
 > * File `README.md` này đóng vai trò là **Báo cáo Tổng quan (Executive Summary)** trình bày luồng dự án và các phát hiện chính.
-> * 📊 **Trải nghiệm nhanh Streamlit Dashboard:** Dự án tích hợp sẵn hệ thống Dashboard phân tích đa trang và định giá AI độc lập, sẵn sàng deploy lên Streamlit Community Cloud. Xem chi tiết tại: [`dashboard/`](./dashboard/).
+> * 🌐 **Xem Dashboard trực tiếp:** [https://hcmc-house-price-prediction.streamlit.app/](https://hcmc-house-price-prediction.streamlit.app/)
+> * 📁 **Báo cáo chi tiết Dashboard & Insights:** [`dashboard/README.md`](./dashboard/README.md)
+
 
 
 ---
